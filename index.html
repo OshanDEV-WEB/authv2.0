@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OKD Cloud 2.0 • Secure Access Gateway</title>
+  <link rel="icon" href="data:," />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-pill: rgba(255, 255, 255, 0.9);
+      --glass-border: rgba(255, 255, 255, 0.95);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+      background-color: #eef7ff;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(14, 165, 233, 0.24), transparent 40%),
+        radial-gradient(circle at 82% 85%, rgba(2, 132, 199, 0.22), transparent 42%),
+        linear-gradient(rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+        linear-gradient(160deg, #f8fcff 0%, #eaf5ff 55%, #dff0fe 100%);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+      min-height: 100vh;
+      color: #0f172a;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .ios27-cyber-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 28px 65px -16px rgba(2, 132, 199, 0.22),
+        0 0 0 1px rgba(14, 165, 233, 0.12),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.98);
+    }
+
+    .ios27-pill {
+      background: var(--glass-pill);
+      border: 1px solid rgba(186, 230, 253, 0.85);
+      box-shadow: 0 6px 18px -8px rgba(2, 132, 199, 0.18);
+    }
+
+    .ios27-input {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(148, 163, 184, 0.3);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .ios27-input:focus {
+      background: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.16);
+      outline: none;
+    }
+
+    .ios27-btn-primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 55%, #0369a1 100%);
+      box-shadow:
+        0 12px 24px -8px rgba(2, 132, 199, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .ios27-btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow:
+        0 16px 30px -8px rgba(2, 132, 199, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .ios27-btn-primary:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .ios27-btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    @keyframes scanPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.28); }
+      50% { box-shadow: 0 0 0 8px rgba(14, 165, 233, 0); }
+    }
+
+    .shield-pulse {
+      animation: scanPulse 2.8s infinite;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6">
+
+  <!-- ==================== CYBER SECURITY LOGIN CARD ==================== -->
+  <main id="login-container" class="ios27-cyber-card w-full max-w-md rounded-[34px] p-6 sm:p-8 relative overflow-hidden">
+
+    <!-- Top Security Status Bar -->
+    <div class="flex items-center justify-between mb-6">
+      <div class="ios27-pill inline-flex items-center gap-2 px-3 py-1 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="mono text-[11px] font-bold tracking-wider text-sky-900 uppercase">ZERO-TRUST GATEWAY</span>
+      </div>
+      <span class="mono text-[11px] font-semibold text-slate-400">TEXTBEE • OTP</span>
+    </div>
+
+    <!-- Cyber Shield Emblem & Title -->
+    <div class="text-center mb-6">
+      <div class="w-16 h-16 mx-auto rounded-[22px] ios27-pill shield-pulse flex items-center justify-center text-sky-600 mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.5l7.5 3.75v5.5c0 5.45-3.65 9.15-7.5 10.75-3.85-1.6-7.5-5.3-7.5-10.75v-5.5L12 2.5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.2l1.8 1.8 3.4-3.7" />
+        </svg>
+      </div>
+      <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">ආරක්ෂිත පිවිසුම</h1>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+        අනුමත දුරකථන අංකයට එන 6-digit ආරක්ෂක කේතය ඇතුළත් කරන්න.
+      </p>
+    </div>
+
+    <!-- STEP 1: PHONE INPUT -->
+    <div id="step-phone" class="space-y-4">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <label for="phone-input" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            Authorized Mobile Number
+          </label>
+          <span class="mono text-[10px] font-semibold text-sky-600">SERVER GUARD</span>
+        </div>
+        <input
+          type="tel"
+          id="phone-input"
+          placeholder="077 123 4567 හෝ +94771234567"
+          autocomplete="tel"
+          class="ios27-input mono w-full px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-800"
+        />
+      </div>
+
+      <button id="send-otp-btn" type="button" class="ios27-btn-primary w-full py-3.5 rounded-2xl text-sm font-bold text-white flex items-center justify-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        <span>ආරක්ෂක OTP කේතය යවන්න</span>
+      </button>
+    </div>
+
+    <!-- STEP 2: OTP VERIFICATION -->
+    <div id="step-otp" class="space-y-4 hidden">
+      <div class="ios27-pill px-3.5 py-2.5 rounded-2xl flex items-center justify-between text-xs">
+        <span class="text-slate-600 font-medium">
+          Target: <strong id="display-phone" class="mono text-slate-900 font-bold"></strong>
+        </span>
+        <button id="change-number-btn" type="button" class="text-sky-600 hover:text-sky-700 font-bold">
+          වෙනස් කරන්න
+        </button>
+      </div>
+
+      <div>
+        <label for="otp-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+          6-Digit Security Token
+        </label>
+        <input
+          type="text"
+          id="otp-input"
+          placeholder="••••••"
+          inputmode="numeric"
+          maxlength="6"
+          autocomplete="one-time-code"
+          class="ios27-input mono w-full py-3.5 rounded-2xl text-center text-xl font-bold tracking-[0.55em] text-slate-900"
+        />
+      </div>
+
+      <button id="verify-otp-btn" type="button" class="ios27-btn-primary w-full py-3.5 rounded-2xl text-sm font-bold text-white">
+        තහවුරු කර ඇතුළු වන්න
+      </button>
+
+      <div class="flex items-center justify-between pt-1 text-xs">
+        <span id="attempts-info" class="mono text-slate-400 font-medium">ATTEMPTS: 0/2</span>
+        <button
+          id="resend-otp-btn"
+          type="button"
+          disabled
+          class="font-bold text-sky-600 disabled:text-slate-400 disabled:cursor-not-allowed"
+        >
+          නැවත එවන්න (60s)
+        </button>
+      </div>
+    </div>
+
+    <!-- Alert Box -->
+    <div id="alert-box" class="mt-4 px-3.5 py-2.5 rounded-2xl text-xs font-semibold hidden"></div>
+
+    <!-- Footer Branding: OKD Cloud 2.0 -->
+    <footer class="mt-7 pt-4 border-t border-slate-200/75 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+        <span class="mono text-xs font-bold tracking-wide text-slate-700">OKD Cloud 2.0</span>
+      </div>
+      <span class="mono text-[10px] font-semibold text-slate-400 uppercase">Protected Session</span>
+    </footer>
+  </main>
+
+  <!-- ==================== VERIFIED EMBEDDED FORM VIEW ==================== -->
+  <div id="form-container" class="hidden fixed inset-0 z-50 flex flex-col bg-white" style="height: 100dvh; width: 100vw;">
+    <header class="shrink-0 h-14 px-4 sm:px-6 bg-white/90 backdrop-blur-2xl border-b border-slate-200/80 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span class="text-xs sm:text-sm font-bold text-slate-800">
+          Verified: <span id="verified-user-badge" class="mono text-sky-600"></span>
+        </span>
+        <span class="hidden sm:inline-block mono text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+          OKD Cloud 2.0
+        </span>
+      </div>
+
+      <button
+        id="logout-btn"
+        type="button"
+        class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition"
+      >
+        ඉවත් වන්න
+      </button>
+    </header>
+
+    <iframe
+      id="target-iframe"
+      src=""
+      scrolling="yes"
+      class="flex-1 w-full border-0"
+      style="height: calc(100dvh - 3.5rem);"
+      allowfullscreen
+    ></iframe>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION
+    // =========================================================================
+    const AUTH_GATE_WORKER_URL = "https://numerlist.oshand.workers.dev";
+    const TARGET_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc0x409bSFftfCEIqhUE5tlPbhE_vIWE-oikEqzFG2_VZJP3g/viewform?embedded=true";
+
+    const MAX_OTP_ATTEMPTS = 2;
+    const RESEND_COOLDOWN_SECONDS = 60;
+
+    // =========================================================================
+    // 2. WORKER GATEWAY + TEXTBEE OTP FLOW
+    // =========================================================================
+    let expectedOTP = "";
+    let activePhone = "";
+    let failedAttempts = 0;
+    let cooldownTimer = null;
+
+    const alertBox = document.getElementById("alert-box");
+    const stepPhone = document.getElementById("step-phone");
+    const stepOtp = document.getElementById("step-otp");
+    const sendBtn = document.getElementById("send-otp-btn");
+    const verifyBtn = document.getElementById("verify-otp-btn");
+    const resendBtn = document.getElementById("resend-otp-btn");
+    const attemptsInfo = document.getElementById("attempts-info");
+
+    function showAlert(message, isError = true) {
+      alertBox.textContent = message;
+      alertBox.className = `mt-4 px-3.5 py-2.5 rounded-2xl text-xs font-semibold ${
+        isError
+          ? "bg-rose-50/95 text-rose-700 border border-rose-200"
+          : "bg-emerald-50/95 text-emerald-700 border border-emerald-200"
+      }`;
+      alertBox.classList.remove("hidden");
+    }
+
+    function normalizeSriLankaPhone(raw) {
+      const cleaned = String(raw || "").replace(/[^\d+]/g, "");
+      if (cleaned.startsWith("+94") && cleaned.length === 12) return cleaned;
+      if (cleaned.startsWith("94") && cleaned.length === 11) return "+" + cleaned;
+      if (cleaned.startsWith("0") && cleaned.length === 10) return "+94" + cleaned.slice(1);
+      if (/^\d{9}$/.test(cleaned)) return "+94" + cleaned;
+      return "";
+    }
+
+    function startResendCooldown(seconds = RESEND_COOLDOWN_SECONDS) {
+      clearInterval(cooldownTimer);
+      let remaining = seconds;
+      resendBtn.disabled = true;
+      resendBtn.textContent = `නැවත එවන්න (${remaining}s)`;
+
+      cooldownTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(cooldownTimer);
+          resendBtn.disabled = false;
+          resendBtn.textContent = "නැවත එවන්න";
+        } else {
+          resendBtn.textContent = `නැවත එවන්න (${remaining}s)`;
+        }
+      }, 1000);
+    }
+
+    async function handleSendOTP() {
+      const normalized = normalizeSriLankaPhone(document.getElementById("phone-input").value);
+      if (!normalized) {
+        showAlert("කරුණාකර වලංගු ශ්‍රී ලංකා දුරකථන අංකයක් ඇතුළත් කරන්න.");
+        return;
+      }
+
+      failedAttempts = 0;
+      attemptsInfo.textContent = `ATTEMPTS: 0/${MAX_OTP_ATTEMPTS}`;
+      verifyBtn.disabled = false;
+
+      sendBtn.disabled = true;
+      resendBtn.disabled = true;
+      sendBtn.querySelector("span").textContent = "Checking & Sending OTP...";
+      alertBox.classList.add("hidden");
+
+      try {
+        const res = await fetch(`${AUTH_GATE_WORKER_URL}/send-otp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phone: normalized })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.ok || !data.otp) {
+          if (data.error === "NOT_ALLOWED") {
+            showAlert("ACCESS DENIED: මෙම දුරකථන අංකයට අවසර නොමැත.");
+          } else {
+            showAlert("SMS Gateway හරහා OTP යැවීමට නොහැකි විය.");
+          }
+          return;
+        }
+
+        expectedOTP = String(data.otp);
+        activePhone = normalized;
+
+        document.getElementById("display-phone").textContent = normalized;
+        document.getElementById("otp-input").value = "";
+        stepPhone.classList.add("hidden");
+        stepOtp.classList.remove("hidden");
+        startResendCooldown();
+        showAlert(`ආරක්ෂක OTP කේතය ${normalized} වෙත යවා ඇත.`, false);
+      } catch (err) {
+        console.error(err);
+        showAlert("Gateway සම්බන්ධතා දෝෂයක් ඇති විය.");
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.querySelector("span").textContent = "ආරක්ෂක OTP කේතය යවන්න";
+      }
+    }
+
+    sendBtn.addEventListener("click", handleSendOTP);
+    resendBtn.addEventListener("click", handleSendOTP);
+
+    verifyBtn.addEventListener("click", async () => {
+      if (!expectedOTP) {
+        showAlert("පළමුව OTP කේතය ඉල්ලන්න.");
+        return;
+      }
+
+      const code = document.getElementById("otp-input").value.trim();
+      if (!/^\d{6}$/.test(code)) {
+        showAlert("කරුණාකර අංක 6ක OTP කේතය ඇතුළත් කරන්න.");
+        return;
+      }
+
+      if (code !== expectedOTP) {
+        failedAttempts += 1;
+        attemptsInfo.textContent = `ATTEMPTS: ${failedAttempts}/${MAX_OTP_ATTEMPTS}`;
+
+        if (failedAttempts >= MAX_OTP_ATTEMPTS) {
+          expectedOTP = "";
+          showAlert("LOCKED: උත්සාහ සීමාව ඉක්මවා ගියේය. අලුත් OTP කේතයක් ඉල්ලන්න.");
+        } else {
+          showAlert("වැරදි OTP කේතයකි. නැවත පරීක්ෂා කරන්න.");
+        }
+        return;
+      }
+
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = "තහවුරු කරමින් පවතී...";
+
+      try {
+        const checkRes = await fetch(`${AUTH_GATE_WORKER_URL}/verify-access`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phone: activePhone })
+        });
+        const checkData = await checkRes.json();
+
+        if (!checkData.allowed) {
+          showAlert("SECURITY ERROR: තහවුරු කිරීම අසාර්ථක විය.");
+          return;
+        }
+
+        document.getElementById("login-container").classList.add("hidden");
+        document.getElementById("form-container").classList.remove("hidden");
+        document.getElementById("verified-user-badge").textContent = activePhone;
+        document.getElementById("target-iframe").src = TARGET_FORM_URL;
+      } catch (_) {
+        showAlert("Server verification දෝෂයක්.");
+      } finally {
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = "තහවුරු කර ඇතුළු වන්න";
+      }
+    });
+
+    function resetLoginView() {
+      clearInterval(cooldownTimer);
+      expectedOTP = "";
+      failedAttempts = 0;
+      document.getElementById("otp-input").value = "";
+      stepOtp.classList.add("hidden");
+      stepPhone.classList.remove("hidden");
+      alertBox.classList.add("hidden");
+    }
+
+    document.getElementById("change-number-btn").addEventListener("click", resetLoginView);
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      document.getElementById("target-iframe").src = "";
+      document.getElementById("form-container").classList.add("hidden");
+      document.getElementById("login-container").classList.remove("hidden");
+      resetLoginView();
+    });
+  </script>
+</body>
+</html>
