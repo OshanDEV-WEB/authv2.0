@@ -95,6 +95,33 @@
     .shield-pulse {
       animation: scanPulse 2.8s infinite;
     }
+
+    /* Google Form Header Banner (4:1 Aspect Ratio) + Animated Overlay */
+    @keyframes bannerShimmer {
+      0% { transform: translateX(-130%) skewX(-18deg); }
+      100% { transform: translateX(280%) skewX(-18deg); }
+    }
+
+    @keyframes bannerSubtleZoom {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+
+    .gforms-header-banner {
+      aspect-ratio: 4 / 1;
+      background: linear-gradient(125deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      box-shadow:
+        0 16px 36px -12px rgba(2, 132, 199, 0.35),
+        0 0 0 1px rgba(186, 230, 253, 0.7);
+    }
+
+    .gforms-banner-img {
+      animation: bannerSubtleZoom 10s ease-in-out infinite;
+    }
+
+    .banner-shimmer-beam {
+      animation: bannerShimmer 5.5s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="flex items-center justify-center p-4 sm:p-6">
@@ -224,7 +251,7 @@
   </main>
 
   <!-- ==================== VERIFIED EMBEDDED FORM VIEW ==================== -->
-  <div id="form-container" class="hidden fixed inset-0 z-50 flex flex-col bg-white" style="height: 100dvh; width: 100vw;">
+  <div id="form-container" class="hidden fixed inset-0 z-50 flex flex-col bg-slate-50/95" style="height: 100dvh; width: 100vw;">
     <header class="shrink-0 h-14 px-4 sm:px-6 bg-white/90 backdrop-blur-2xl border-b border-slate-200/80 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
@@ -245,14 +272,33 @@
       </button>
     </header>
 
-    <iframe
-      id="target-iframe"
-      src=""
-      scrolling="yes"
-      class="flex-1 w-full border-0"
-      style="height: calc(100dvh - 3.5rem);"
-      allowfullscreen
-    ></iframe>
+    <!-- Scrollable Form Wrapper with Google-Form-Size (4:1) Banner Image -->
+    <div class="flex-1 w-full overflow-y-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col items-center">
+      <!-- Google Form Header Banner Image Box (4:1 ratio, e.g., 1600x400 / 800x200) -->
+      <div id="form-header-banner" class="gforms-header-banner relative w-full max-w-[680px] shrink-0 rounded-[22px] mb-4 overflow-hidden">
+        <img
+          id="form-banner-img"
+          src="1.png"
+          alt="OKD Cloud 2.0 Form Banner"
+          class="gforms-banner-img w-full h-full object-cover"
+          onload="this.classList.remove('hidden');"
+          onerror="this.classList.add('hidden');"
+        />
+        <!-- Animated Glass Shimmer Overlay -->
+        <div class="banner-shimmer-beam pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"></div>
+      </div>
+
+      <!-- Embedded Form Container -->
+      <div class="w-full max-w-[680px] flex-1 min-h-[72vh] rounded-[24px] overflow-hidden bg-white shadow-lg border border-sky-100">
+        <iframe
+          id="target-iframe"
+          src=""
+          scrolling="yes"
+          class="w-full h-full min-h-[72vh] border-0"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -261,9 +307,19 @@
     // =========================================================================
     const AUTH_GATE_WORKER_URL = "https://numerlist.oshand.workers.dev";
     const TARGET_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc0x409bSFftfCEIqhUE5tlPbhE_vIWE-oikEqzFG2_VZJP3g/viewform?embedded=true";
+    // Google Form Header Banner ideal ratio is 4:1 (e.g. 1600x400 or 800x200)
+    const BANNER_IMAGE_URL = "";
 
     const MAX_OTP_ATTEMPTS = 2;
     const RESEND_COOLDOWN_SECONDS = 60;
+
+    // Apply banner image if provided
+    const bannerImgEl = document.getElementById("form-banner-img");
+    if (BANNER_IMAGE_URL && bannerImgEl) {
+      bannerImgEl.src = BANNER_IMAGE_URL;
+    } else if (bannerImgEl) {
+      bannerImgEl.classList.add("hidden");
+    }
 
     // =========================================================================
     // 2. WORKER GATEWAY + TEXTBEE OTP FLOW
