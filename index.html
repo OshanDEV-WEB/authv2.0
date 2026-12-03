@@ -125,8 +125,24 @@
       </p>
     </div>
 
-    <!-- STEP 1: PHONE INPUT -->
+    <!-- STEP 1: NAME & PHONE INPUT -->
     <div id="step-phone" class="space-y-4">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <label for="name-input" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            Operator Name
+          </label>
+          <span class="mono text-[10px] font-semibold text-sky-600">DYNAMIC TAG</span>
+        </div>
+        <input
+          type="text"
+          id="name-input"
+          placeholder="ඔයාගේ නම (උදා: Oshan)"
+          autocomplete="name"
+          class="ios27-input w-full px-4 py-3.5 rounded-2xl text-sm font-semibold text-slate-800"
+        />
+      </div>
+
       <div>
         <div class="flex items-center justify-between mb-2">
           <label for="phone-input" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -303,6 +319,7 @@
     }
 
     async function handleSendOTP() {
+      const name = document.getElementById("name-input").value.trim();
       const normalized = normalizeSriLankaPhone(document.getElementById("phone-input").value);
       if (!normalized) {
         showAlert("කරුණාකර වලංගු ශ්‍රී ලංකා දුරකථන අංකයක් ඇතුළත් කරන්න.");
@@ -322,7 +339,7 @@
         const res = await fetch(`${AUTH_GATE_WORKER_URL}/send-otp`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ phone: normalized })
+          body: JSON.stringify({ name, phone: normalized })
         });
         const data = await res.json();
 
